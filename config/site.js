@@ -785,6 +785,7 @@ export const siteConfig = {
     subtitle: "Walk-ins are welcome, but the best seats go to those who plan ahead.",
     image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1800&auto=format&fit=crop",
     imageAlt: "Candlelit bar nook in the evening",
+    test:"test"
   },
 
   mapPreview: {
