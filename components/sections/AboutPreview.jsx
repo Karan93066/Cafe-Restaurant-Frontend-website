@@ -24,26 +24,44 @@ export function AboutPreview() {
             </div>
 
             <div className="absolute -bottom-8 -right-4 hidden h-40 w-32 overflow-hidden rounded-lg border-4 border-background shadow-premium sm:-right-8 sm:block sm:h-48 sm:w-36">
-              <Image src={chef.image} alt={chef.name} fill sizes="200px" className="object-cover" />
+              <Image
+                src={chef.image}
+                alt={chef.name}
+                fill
+                sizes="200px"
+                className="object-cover"
+              />
             </div>
           </Reveal>
 
           <Reveal variant="slideInRight" delay={0.1}>
             <div className="flex items-center gap-3">
-              <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{eyebrow}</span>
+              <span
+                className="h-2 w-2 rotate-45 bg-primary"
+                aria-hidden="true"
+              />
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+                {eyebrow}
+              </span>
             </div>
 
             <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
               {title}
             </h2>
 
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{paragraphs[0]}</p>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {paragraphs[0]}
+            </p>
 
             <div className="mt-8 flex items-start gap-4 rounded-lg border border-border bg-background p-6">
-              <Quote className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+              <Quote
+                className="h-6 w-6 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               <div>
-                <p className="font-display text-base italic leading-relaxed text-foreground">"{chef.quote}"</p>
+                <p className="font-display text-base italic leading-relaxed text-foreground">
+                  &quot;{chef.quote}&quot;
+                </p>
                 <p className="mt-3 text-sm font-semibold uppercase tracking-[0.15em] text-muted-foreground">
                   {chef.name} · {chef.role}
                 </p>
@@ -51,7 +69,10 @@ export function AboutPreview() {
             </div>
 
             <div className="mt-8">
-              <Button href={siteConfig.ctas.about.href} variant="primary" size="md">
+              <Button
+                href={siteConfig.ctas.about.href}
+                variant="primary"
+                size="md">
                 {siteConfig.ctas.about.label}
               </Button>
             </div>

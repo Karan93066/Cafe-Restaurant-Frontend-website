@@ -27,8 +27,7 @@ function FieldError({ message }) {
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
       className="mt-1.5 text-xs font-medium text-destructive"
-      role="alert"
-    >
+      role="alert">
       {message}
     </motion.p>
   );
@@ -38,8 +37,7 @@ function Label({ htmlFor, children, required }) {
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground"
-    >
+      className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
       {children}
       {required && (
         <span className="ml-1 text-primary" aria-hidden="true">
@@ -97,8 +95,7 @@ export function ContactForm() {
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="flex flex-col items-center gap-6 py-12 text-center"
-      >
+        className="flex flex-col items-center gap-6 py-12 text-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
           <CheckCircle className="h-8 w-8 text-primary" />
         </span>
@@ -107,19 +104,21 @@ export function ContactForm() {
             Message Sent
           </h2>
           <p className="mt-3 max-w-sm text-base text-muted-foreground">
-            Thanks, {getValues("firstName")}. We've received your message about{" "}
-            <strong className="text-foreground">"{getValues("subject")}"</strong>{" "}
+            Thanks, {getValues("firstName")}. We&apos;ve received your message
+            about{" "}
+            <strong className="text-foreground">
+              &quot;{getValues("subject")}&quot;
+            </strong>{" "}
             and will reply to{" "}
-            <strong className="text-foreground">{getValues("email")}</strong> within
-            one business day.
+            <strong className="text-foreground">{getValues("email")}</strong>{" "}
+            within one business day.
           </p>
         </div>
         <Button
           variant="outline"
           size="md"
           onClick={() => setSubmitted(false)}
-          className="mt-2"
-        >
+          className="mt-2">
           Send Another Message
         </Button>
       </motion.div>
@@ -128,11 +127,12 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
-
       {/* ── Name ─────────────────────────────────────────── */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <Label htmlFor="firstName" required>First Name</Label>
+          <Label htmlFor="firstName" required>
+            First Name
+          </Label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -148,7 +148,9 @@ export function ContactForm() {
         </div>
 
         <div>
-          <Label htmlFor="lastName" required>Last Name</Label>
+          <Label htmlFor="lastName" required>
+            Last Name
+          </Label>
           <input
             id="lastName"
             type="text"
@@ -164,7 +166,9 @@ export function ContactForm() {
       {/* ── Contact details ───────────────────────────────── */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <Label htmlFor="email" required>Email</Label>
+          <Label htmlFor="email" required>
+            Email
+          </Label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -198,7 +202,9 @@ export function ContactForm() {
 
       {/* ── Subject ───────────────────────────────────────── */}
       <div>
-        <Label htmlFor="subject" required>Subject</Label>
+        <Label htmlFor="subject" required>
+          Subject
+        </Label>
         <div className="relative">
           <MessageSquare className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -208,9 +214,8 @@ export function ContactForm() {
             className={cn(
               inputBase,
               "cursor-pointer appearance-none pl-10 pr-10",
-              errors.subject && inputError
-            )}
-          >
+              errors.subject && inputError,
+            )}>
             <option value="">Select a subject…</option>
             {contactPage.subjects.map((subject) => (
               <option key={subject} value={subject}>
@@ -225,15 +230,16 @@ export function ContactForm() {
       {/* ── Message ───────────────────────────────────────── */}
       <div>
         <div className="mb-1.5 flex items-end justify-between">
-          <Label htmlFor="message" required>Message</Label>
+          <Label htmlFor="message" required>
+            Message
+          </Label>
           <span
             className={cn(
               "text-xs tabular-nums",
               charCount > MESSAGE_MAX * 0.9
                 ? "font-semibold text-destructive"
-                : "text-muted-foreground"
-            )}
-          >
+                : "text-muted-foreground",
+            )}>
             {charCount}/{MESSAGE_MAX}
           </span>
         </div>
@@ -249,9 +255,9 @@ export function ContactForm() {
 
       {/* ── Privacy note ──────────────────────────────────── */}
       <p className="text-xs leading-relaxed text-muted-foreground">
-        By submitting this form you agree that we may use your details to respond
-        to your enquiry. We never share your information with third parties.
-        See our{" "}
+        By submitting this form you agree that we may use your details to
+        respond to your enquiry. We never share your information with third
+        parties. See our{" "}
         <a href="/privacy" className="underline hover:text-foreground">
           privacy policy
         </a>
@@ -266,8 +272,7 @@ export function ContactForm() {
         isLoading={isSubmitting}
         icon={Send}
         iconPosition="right"
-        className="w-full sm:w-auto"
-      >
+        className="w-full sm:w-auto">
         Send Message
       </Button>
     </form>

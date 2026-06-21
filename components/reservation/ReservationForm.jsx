@@ -17,7 +17,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppMessage, reservationSchema } from "@/lib/schemas/reservation";
+import {
+  buildWhatsAppMessage,
+  reservationSchema,
+} from "@/lib/schemas/reservation";
 import { cn } from "@/lib/utils";
 
 /* ─── tiny sub-components ─────────────────────────────────────────── */
@@ -29,8 +32,7 @@ function FieldError({ message }) {
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
       className="mt-1.5 text-xs font-medium text-destructive"
-      role="alert"
-    >
+      role="alert">
       {message}
     </motion.p>
   );
@@ -40,10 +42,13 @@ function Label({ htmlFor, children, required }) {
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground"
-    >
+      className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
       {children}
-      {required && <span className="ml-1 text-primary" aria-hidden="true">*</span>}
+      {required && (
+        <span className="ml-1 text-primary" aria-hidden="true">
+          *
+        </span>
+      )}
     </label>
   );
 }
@@ -110,8 +115,7 @@ export function ReservationForm() {
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="flex flex-col items-center gap-6 py-10 text-center"
-      >
+        className="flex flex-col items-center gap-6 py-10 text-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
           <CheckCircle className="h-8 w-8 text-primary" />
         </span>
@@ -121,10 +125,12 @@ export function ReservationForm() {
             Request Received
           </h2>
           <p className="mt-3 max-w-sm text-base text-muted-foreground">
-            Thank you, {getValues("firstName")}. We'll confirm your table at{" "}
-            <strong className="text-foreground">{getValues("time")}</strong> on{" "}
-            <strong className="text-foreground">{getValues("date")}</strong> for{" "}
-            <strong className="text-foreground">{getValues("guests")}</strong> guest
+            Thank you, {getValues("firstName")}. We&apos;ll confirm your table
+            at <strong className="text-foreground">{getValues("time")}</strong>{" "}
+            on <strong className="text-foreground">{getValues("date")}</strong>{" "}
+            for{" "}
+            <strong className="text-foreground">{getValues("guests")}</strong>{" "}
+            guest
             {getValues("guests") !== "1" ? "s" : ""} via email shortly.
           </p>
         </div>
@@ -134,8 +140,7 @@ export function ReservationForm() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90"
-          >
+            className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90">
             <MessageCircle className="h-4 w-4" />
             Also Send via WhatsApp
           </a>
@@ -145,8 +150,7 @@ export function ReservationForm() {
           variant="outline"
           size="md"
           onClick={() => setSubmitted(false)}
-          className="mt-2"
-        >
+          className="mt-2">
           Make Another Reservation
         </Button>
       </motion.div>
@@ -155,7 +159,6 @@ export function ReservationForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
-
       {/* ── Personal details ─────────────────────────────── */}
       <fieldset>
         <legend className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
@@ -165,7 +168,9 @@ export function ReservationForm() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <Label htmlFor="firstName" required>First Name</Label>
+            <Label htmlFor="firstName" required>
+              First Name
+            </Label>
             <input
               id="firstName"
               type="text"
@@ -178,7 +183,9 @@ export function ReservationForm() {
           </div>
 
           <div>
-            <Label htmlFor="lastName" required>Last Name</Label>
+            <Label htmlFor="lastName" required>
+              Last Name
+            </Label>
             <input
               id="lastName"
               type="text"
@@ -191,7 +198,9 @@ export function ReservationForm() {
           </div>
 
           <div>
-            <Label htmlFor="email" required>Email</Label>
+            <Label htmlFor="email" required>
+              Email
+            </Label>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -207,7 +216,9 @@ export function ReservationForm() {
           </div>
 
           <div>
-            <Label htmlFor="phone" required>Phone</Label>
+            <Label htmlFor="phone" required>
+              Phone
+            </Label>
             <div className="relative">
               <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -236,7 +247,9 @@ export function ReservationForm() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {/* Date */}
           <div>
-            <Label htmlFor="date" required>Date</Label>
+            <Label htmlFor="date" required>
+              Date
+            </Label>
             <div className="relative">
               <CalendarDays className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
@@ -247,7 +260,7 @@ export function ReservationForm() {
                 className={cn(
                   inputBase,
                   "pl-10 [color-scheme:dark]",
-                  errors.date && inputError
+                  errors.date && inputError,
                 )}
               />
             </div>
@@ -256,7 +269,9 @@ export function ReservationForm() {
 
           {/* Time */}
           <div>
-            <Label htmlFor="time" required>Time</Label>
+            <Label htmlFor="time" required>
+              Time
+            </Label>
             <div className="relative">
               <Clock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -266,12 +281,13 @@ export function ReservationForm() {
                 className={cn(
                   inputBase,
                   "cursor-pointer appearance-none pl-10 pr-10",
-                  errors.time && inputError
-                )}
-              >
+                  errors.time && inputError,
+                )}>
                 <option value="">Select a time</option>
                 {reservation.timeSlots.map((slot) => (
-                  <option key={slot} value={slot}>{slot}</option>
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
                 ))}
               </select>
             </div>
@@ -280,7 +296,9 @@ export function ReservationForm() {
 
           {/* Guests */}
           <div>
-            <Label htmlFor="guests" required>Guests</Label>
+            <Label htmlFor="guests" required>
+              Guests
+            </Label>
             <div className="relative">
               <Users className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -290,12 +308,13 @@ export function ReservationForm() {
                 className={cn(
                   inputBase,
                   "cursor-pointer appearance-none pl-10 pr-10",
-                  errors.guests && inputError
-                )}
-              >
+                  errors.guests && inputError,
+                )}>
                 <option value="">Number of guests</option>
                 {reservation.partySizes.map((size) => (
-                  <option key={size} value={size}>{size} {size === "1" ? "guest" : "guests"}</option>
+                  <option key={size} value={size}>
+                    {size} {size === "1" ? "guest" : "guests"}
+                  </option>
                 ))}
               </select>
             </div>
@@ -310,10 +329,14 @@ export function ReservationForm() {
               <select
                 id="occasion"
                 {...register("occasion")}
-                className={cn(inputBase, "cursor-pointer appearance-none pr-10")}
-              >
+                className={cn(
+                  inputBase,
+                  "cursor-pointer appearance-none pr-10",
+                )}>
                 {reservation.occasions.map((occ) => (
-                  <option key={occ} value={occ}>{occ}</option>
+                  <option key={occ} value={occ}>
+                    {occ}
+                  </option>
                 ))}
               </select>
             </div>
@@ -359,16 +382,14 @@ export function ReservationForm() {
           isLoading={isSubmitting}
           className="flex-1"
           icon={CalendarDays}
-          iconPosition="left"
-        >
+          iconPosition="left">
           Confirm Reservation
         </Button>
 
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/60"
-        >
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/60">
           <MessageCircle className="h-4 w-4" />
           Book via WhatsApp
         </button>
@@ -380,12 +401,13 @@ export function ReservationForm() {
           href={contact.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-primary hover:underline"
-        >
+          className="font-semibold text-primary hover:underline">
           Contact us directly on WhatsApp
         </a>{" "}
         or call{" "}
-        <a href={contact.phoneHref} className="font-semibold text-primary hover:underline">
+        <a
+          href={contact.phoneHref}
+          className="font-semibold text-primary hover:underline">
           {contact.phoneDisplay}
         </a>
         .

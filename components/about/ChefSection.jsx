@@ -11,7 +11,6 @@ export function ChefSection() {
     <section id="chef" className="section-padding bg-card">
       <Container>
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
-
           {/* Portrait */}
           <Reveal variant="slideInLeft" className="order-2 lg:order-1">
             <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-lg sm:max-w-md">
@@ -26,9 +25,15 @@ export function ChefSection() {
           </Reveal>
 
           {/* Bio */}
-          <Reveal variant="slideInRight" delay={0.1} className="order-1 lg:order-2">
+          <Reveal
+            variant="slideInRight"
+            delay={0.1}
+            className="order-1 lg:order-2">
             <div className="flex items-center gap-3">
-              <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
+              <span
+                className="h-2 w-2 rotate-45 bg-primary"
+                aria-hidden="true"
+              />
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                 Meet the Chef
               </span>
@@ -47,9 +52,12 @@ export function ChefSection() {
 
             {/* Pull-quote */}
             <div className="mt-8 flex items-start gap-4 rounded-lg border border-border bg-background p-6">
-              <Quote className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+              <Quote
+                className="h-6 w-6 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               <p className="font-display text-base italic leading-relaxed text-foreground">
-                "{chef.quote}"
+                &quot;{chef.quote}&quot;
               </p>
             </div>
 

@@ -12,13 +12,20 @@ import { siteConfig } from "@/config/site";
 
 function StarRating({ rating }) {
   return (
-    <div className="flex items-center gap-1" role="img" aria-label={`${rating} out of 5 stars`}>
+    <div
+      className="flex items-center gap-1"
+      role="img"
+      aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, index) => {
         const filled = index < Math.round(rating);
         return (
           <Star
             key={index}
-            className={filled ? "h-4 w-4 fill-primary text-primary" : "h-4 w-4 fill-transparent text-secondary-foreground/25"}
+            className={
+              filled
+                ? "h-4 w-4 fill-primary text-primary"
+                : "h-4 w-4 fill-transparent text-secondary-foreground/25"
+            }
           />
         );
       })}
@@ -47,28 +54,38 @@ export function Testimonials() {
             loop
             style={{
               "--swiper-theme-color": "hsl(var(--primary))",
-              "--swiper-pagination-bullet-inactive-color": "hsl(var(--secondary-foreground))",
+              "--swiper-pagination-bullet-inactive-color":
+                "hsl(var(--secondary-foreground))",
               "--swiper-pagination-bullet-inactive-opacity": "0.35",
             }}
-            className="!pb-12"
-          >
+            className="!pb-12">
             {siteConfig.testimonials.map((testimonial) => (
               <SwiperSlide key={testimonial.id}>
                 <div className="mx-auto flex max-w-2xl flex-col items-center px-4 text-center">
                   <Quote className="h-8 w-8 text-primary" aria-hidden="true" />
                   <p className="mt-6 font-display text-xl font-medium leading-relaxed text-secondary-foreground sm:text-2xl">
-                    "{testimonial.comment}"
+                    &quot;{testimonial.comment}&quot;
                   </p>
                   <div className="mt-6">
                     <StarRating rating={testimonial.rating} />
                   </div>
                   <div className="mt-5 flex items-center gap-3">
                     <div className="relative h-12 w-12 overflow-hidden rounded-full">
-                      <Image src={testimonial.image} alt={testimonial.name} fill sizes="48px" className="object-cover" />
+                      <Image
+                        src={testimonial.image}
+                        alt={testimonial.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
                     </div>
                     <div className="text-left">
-                      <p className="text-sm font-semibold text-secondary-foreground">{testimonial.name}</p>
-                      <p className="text-xs uppercase tracking-[0.15em] text-secondary-foreground/60">{testimonial.role}</p>
+                      <p className="text-sm font-semibold text-secondary-foreground">
+                        {testimonial.name}
+                      </p>
+                      <p className="text-xs uppercase tracking-[0.15em] text-secondary-foreground/60">
+                        {testimonial.role}
+                      </p>
                     </div>
                   </div>
                 </div>

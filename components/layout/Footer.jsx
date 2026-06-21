@@ -21,7 +21,10 @@ function NewsletterForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting, isSubmitSuccessful },
-  } = useForm({ resolver: zodResolver(newsletterSchema), defaultValues: { email: "" } });
+  } = useForm({
+    resolver: zodResolver(newsletterSchema),
+    defaultValues: { email: "" },
+  });
 
   const onSubmit = async (_data) => {
     // In production: POST to a newsletter API/service (Mailchimp, Resend, etc.)
@@ -42,10 +45,9 @@ function NewsletterForm() {
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 flex items-center gap-2 text-sm font-medium text-primary"
-        >
+          className="mt-4 flex items-center gap-2 text-sm font-medium text-primary">
           <CheckCircle className="h-4 w-4" />
-          You're subscribed — welcome to the list.
+          You&apos;re subscribed — welcome to the list.
         </motion.div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4">
@@ -59,21 +61,24 @@ function NewsletterForm() {
                 {...register("email")}
                 className={cn(
                   "w-full rounded-md border bg-secondary-foreground/5 py-2.5 pl-10 pr-3 text-sm text-secondary-foreground placeholder:text-secondary-foreground/40 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50",
-                  errors.email ? "border-destructive/60" : "border-secondary-foreground/15"
+                  errors.email
+                    ? "border-destructive/60"
+                    : "border-secondary-foreground/15",
                 )}
               />
             </div>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
-            >
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50">
               {isSubmitting ? "..." : newsletter.cta}
               {!isSubmitting && <Send className="h-3.5 w-3.5" />}
             </button>
           </div>
           {errors.email && (
-            <p className="mt-1.5 text-xs font-medium text-destructive">{errors.email.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-destructive">
+              {errors.email.message}
+            </p>
           )}
         </form>
       )}
@@ -82,8 +87,17 @@ function NewsletterForm() {
 }
 
 export function Footer() {
-  const { nav, social, contact, hours, footer, name, tagline, legalName, establishedYear } =
-    siteConfig;
+  const {
+    nav,
+    social,
+    contact,
+    hours,
+    footer,
+    name,
+    tagline,
+    legalName,
+    establishedYear,
+  } = siteConfig;
   const todayHours = getTodayHours(hours);
   const currentYear = new Date().getFullYear();
 
@@ -91,10 +105,11 @@ export function Footer() {
     <footer className="border-t border-secondary-foreground/10 bg-secondary">
       <Container>
         <div className="grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
-
           {/* Brand */}
           <div>
-            <Link href="/" className="font-display text-2xl font-semibold italic text-secondary-foreground">
+            <Link
+              href="/"
+              className="font-display text-2xl font-semibold italic text-secondary-foreground">
               {name}
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-secondary-foreground/65">
@@ -113,9 +128,10 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} on ${platform.name}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-secondary-foreground/15 text-secondary-foreground/70 transition-colors hover:border-primary/50 hover:text-primary"
-                  >
-                    {platform.icon && <platform.icon className="h-4 w-4" aria-hidden="true" />}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-secondary-foreground/15 text-secondary-foreground/70 transition-colors hover:border-primary/50 hover:text-primary">
+                    {platform.icon && (
+                      <platform.icon className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </a>
                 </li>
               ))}
@@ -134,8 +150,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-secondary-foreground/75 transition-colors hover:text-primary"
-                    >
+                      className="text-sm text-secondary-foreground/75 transition-colors hover:text-primary">
                       {item.label}
                     </Link>
                   </li>
@@ -150,22 +165,36 @@ export function Footer() {
             </h3>
             <ul className="mt-5 space-y-3 text-sm text-secondary-foreground/75">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
                 <span>
                   {contact.address.line1}
                   <br />
-                  {contact.address.city}, {contact.address.state} {contact.address.zip}
+                  {contact.address.city}, {contact.address.state}{" "}
+                  {contact.address.zip}
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <a href={contact.phoneHref} className="transition-colors hover:text-primary">
+                <Phone
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href={contact.phoneHref}
+                  className="transition-colors hover:text-primary">
                   {contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <a href={`mailto:${contact.email}`} className="transition-colors hover:text-primary">
+                <Mail
+                  className="h-4 w-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="transition-colors hover:text-primary">
                   {contact.email}
                 </a>
               </li>
@@ -191,8 +220,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-xs text-secondary-foreground/50 transition-colors hover:text-primary"
-                >
+                  className="text-xs text-secondary-foreground/50 transition-colors hover:text-primary">
                   {link.label}
                 </Link>
               </li>

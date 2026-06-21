@@ -31,13 +31,12 @@ function FaqItem({ faq, index }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left"
-      >
+        className="flex w-full items-center justify-between gap-4 py-5 text-left">
         <span className="text-sm font-semibold text-foreground">{faq.q}</span>
         <ChevronDown
           className={cn(
             "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300",
-            open && "rotate-180"
+            open && "rotate-180",
           )}
           aria-hidden="true"
         />
@@ -51,8 +50,7 @@ function FaqItem({ faq, index }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
+            className="overflow-hidden">
             <p className="pb-5 text-sm leading-relaxed text-muted-foreground">
               {faq.a}
             </p>
@@ -127,8 +125,7 @@ export function ContactPageContent() {
                 href={href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-4 px-6 py-6 transition-colors hover:bg-background"
-              >
+                className="group flex items-center gap-4 px-6 py-6 transition-colors hover:bg-background">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -153,13 +150,15 @@ export function ContactPageContent() {
       <section className="section-padding bg-background">
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_360px] lg:gap-16">
-
             {/* Form panel */}
             <Reveal variant="slideInLeft">
               <div className="rounded-lg border border-border bg-card p-6 sm:p-8 lg:p-10">
                 <div className="mb-8">
                   <div className="flex items-center gap-3">
-                    <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
+                    <span
+                      className="h-2 w-2 rotate-45 bg-primary"
+                      aria-hidden="true"
+                    />
                     <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                       Send a Message
                     </span>
@@ -177,12 +176,14 @@ export function ContactPageContent() {
 
             {/* Sidebar */}
             <aside className="flex flex-col gap-8">
-
               {/* Hours card */}
               <Reveal variant="slideInRight">
                 <div className="rounded-lg border border-border bg-card p-6">
                   <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <Clock
+                      className="h-5 w-5 text-primary"
+                      aria-hidden="true"
+                    />
                     <h3 className="font-display text-lg font-semibold text-foreground">
                       Opening Hours
                     </h3>
@@ -200,9 +201,8 @@ export function ContactPageContent() {
                           "flex items-center justify-between gap-2 text-sm",
                           todayHours?.day === h.day
                             ? "font-semibold text-foreground"
-                            : "text-muted-foreground"
-                        )}
-                      >
+                            : "text-muted-foreground",
+                        )}>
                         <span>{h.day}</span>
                         <span>{h.label}</span>
                       </li>
@@ -215,7 +215,10 @@ export function ContactPageContent() {
               <Reveal variant="slideInRight" delay={0.05}>
                 <div className="rounded-lg border border-border bg-card p-6">
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <MapPin
+                      className="h-5 w-5 text-primary"
+                      aria-hidden="true"
+                    />
                     <h3 className="font-display text-lg font-semibold text-foreground">
                       Location
                     </h3>
@@ -236,8 +239,7 @@ export function ContactPageContent() {
                     href={contact.address.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:underline"
-                  >
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:underline">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     Get Directions
                   </a>
@@ -258,10 +260,12 @@ export function ContactPageContent() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${siteConfig.name} on ${platform.name}`}
-                          className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                        >
+                          className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary">
                           {platform.icon && (
-                            <platform.icon className="h-3.5 w-3.5" aria-hidden="true" />
+                            <platform.icon
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                           )}
                           {platform.name}
                         </a>
@@ -280,7 +284,10 @@ export function ContactPageContent() {
         <Container size="sm">
           <Reveal variant="fadeUp" className="mb-10 text-center">
             <div className="flex items-center justify-center gap-3">
-              <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
+              <span
+                className="h-2 w-2 rotate-45 bg-primary"
+                aria-hidden="true"
+              />
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                 FAQs
               </span>
@@ -289,7 +296,7 @@ export function ContactPageContent() {
               Common Questions
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Can't find what you need? Send us a message above.
+              Can&apos;t find what you need? Send us a message above.
             </p>
           </Reveal>
 
@@ -306,7 +313,10 @@ export function ContactPageContent() {
         <Container>
           <Reveal variant="fadeUp" className="mb-10 text-center">
             <div className="flex items-center justify-center gap-3">
-              <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
+              <span
+                className="h-2 w-2 rotate-45 bg-primary"
+                aria-hidden="true"
+              />
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                 Find Us
               </span>
