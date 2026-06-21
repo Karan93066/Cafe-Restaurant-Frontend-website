@@ -54,7 +54,7 @@ function Label({ htmlFor, children, required }) {
 }
 
 const inputBase =
-  "w-full rounded-md border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50";
+  "w-full min-w-0 max-w-full rounded-md border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50";
 
 const inputError =
   "border-destructive/60 focus:border-destructive/60 focus:ring-destructive/20";
