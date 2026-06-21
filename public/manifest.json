@@ -1,0 +1,17 @@
+{
+  "name": "Ember & Oak | Wood-Fired Flavor, Poured With Soul",
+  "short_name": "Ember & Oak",
+  "description": "An intimate cafe & kitchen serving seasonal plates, slow-brewed coffee and handcrafted cocktails in the heart of San Francisco.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#160F0B",
+  "theme_color": "#160F0B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
